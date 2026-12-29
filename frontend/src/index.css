@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  /* The Festive Toran palette (aligned with uploaded AiMarkVent navy-festive template) */
+  --color-marigold: #F28C0F;
+  --color-marigold-deep: #D97706;
+  --color-marigold-soft: #FDF0DC;
+  --color-kumkum: #B3261E;
+  --color-kumkum-soft: #FBEAE9;
+  --color-turmeric: #F6C21C;
+  --color-turmeric-soft: #FEF6D8;
+  --color-mango: #1F6B45;
+  --color-mango-deep: #165133;
+  --color-mango-soft: #E6F2EC;
+  --color-brand-navy: #142B59;
+  --color-brand-blue: #2563EB;
+
+  /* Warm neutrals */
+  --color-canvas: #FFFDF8;
+  --color-warm-band: #F8F2E4;
+  --color-hairline: #E6DCCB;
+  --color-hairline-strong: #D2C3AB;
+  --color-ink: #24180F;
+  --color-ink-muted: #5C4838;
+  --color-ink-subtle: #6E5947;
+
+  /* Typography */
+  --font-heading: "Anek Latin", "Anek Telugu", system-ui, -apple-system, sans-serif;
+  --font-body: "Hind Guntur", "Anek Telugu", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="te"] {
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  html[lang="te"] h1,
+  html[lang="te"] h2,
+  html[lang="te"] h3,
+  html[lang="te"] h4 {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  /* Clear, accessible keyboard focus across the entire portal */
+  :focus-visible {
+    outline: 2.5px solid #1F6B45;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* High-contrast focus ring inside the dark navy sidebar */
+  .sidebar-focus :focus-visible {
+    outline-color: #F6C21C;
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+}
+
+/* Signature Garland Bloom Animation (respects reduced motion) */
+@keyframes marigold-halo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.15;
+  }
+}
+
+.marigold-current-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marigold-halo 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marigold-current-halo {
+    animation: none !important;
+    opacity: 0.3;
+  }
+}
+
+/* Smooth tabular numerals for ₹ currency comparison */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Uploaded AiMarkVent Template: Deep Navy-Teal-Plum + 5-Colour Festive Accents
+   (Blue → Green → Yellow → Orange → Red)
+   ============================================================================ */
+
+/* Top 5-colour woven ribbon matching screenshot */
+.toran-ribbon {
+  background: linear-gradient(
+    90deg,
+    #2563EB 0%,
+    #16A34A 26%,
+    #F6C21C 52%,
+    #F28C0F 78%,
+    #DC2626 100%
+  );
+}
+
+/* Subtle horizontal 5-colour accent rule beneath headers */
+.toran-divider {
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    #2563EB 0%,
+    #16A34A 25%,
+    #F6C21C 50%,
+    #F28C0F 75%,
+    #DC2626 100%
+  );
+}
+
+/* Desktop sidebar: deep AiMarkVent navy top → subtle dark teal-green → deep plum/burgundy bottom */
+.toran-sidebar-bg {
+  background:
+    radial-gradient(circle at 82% 28%, rgba(16, 128, 96, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 18% 8%, rgba(37, 99, 235, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 60% 96%, rgba(140, 28, 42, 0.36) 0%, transparent 50%),
+    linear-gradient(180deg, #102552 0%, #0D1E36 38%, #101A2B 70%, #241421 100%);
+}
+
+/* Auth hero panel matching the exact same rich navy-teal-plum aesthetic */
+.toran-hero-bg {
+  background:
+    radial-gradient(circle at 88% 24%, rgba(16, 148, 108, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 16% 10%, rgba(37, 99, 235, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 75% 92%, rgba(179, 38, 30, 0.42) 0%, transparent 50%),
+    linear-gradient(158deg, #102552 0%, #0F233C 48%, #1B182E 78%, #2B1320 100%);
+}
+
+/* Mobile bottom bar matching the dark navy-plum sidebar */
+.toran-mobile-bar {
+  background: linear-gradient(90deg, #102552 0%, #0F1F36 55%, #231420 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Primary action button: Marigold orange → golden yellow with crisp dark text */
+.toran-btn-primary {
+  background: linear-gradient(100deg, #F28C0F 0%, #F5AB16 55%, #F6C21C 100%);
+  color: #1F150C;
+  box-shadow: 0 2px 10px -2px rgba(242, 140, 15, 0.38);
+  transition: filter 150ms ease, box-shadow 150ms ease;
+}
+
+.toran-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+  box-shadow: 0 4px 14px -2px rgba(220, 38, 38, 0.35);
+}
+
+.toran-btn-primary:disabled {
+  opacity: 0.6;
+}
+
+/* Active navigation pill matching screenshot: orange→yellow fill + glowing red left rim + dark ink */
+.toran-nav-active {
+  background: linear-gradient(92deg, #F58F0F 0%, #F7C927 100%);
+  color: #1A120A;
+  box-shadow:
+    -3px 0 0 0 #DC2626,
+    0 4px 14px -3px rgba(242, 140, 15, 0.45);
+}
+
+/* Monogram avatar gradient matching screenshot (blue/violet → orange) */
+.toran-avatar {
+  background: linear-gradient(135deg, #6382E6 0%, #D97736 52%, #F28C0F 100%);
+}
+
+/* Calm warm tint behind the signature Garland Timeline */
+.toran-garland-wash {
+  background: linear-gradient(
+    115deg,
+    rgba(37, 99, 235, 0.05) 0%,
+    rgba(31, 107, 69, 0.07) 32%,
+    rgba(246, 194, 28, 0.14) 68%,
+    rgba(242, 140, 15, 0.12) 100%
+  );
+}
+
+/* Sleek thin dark scrollbar inside the sidebar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.36);
+}
+
+/* Clean printable comparison sheet */
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .lg\:pl-64 {
+    padding-left: 0 !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
