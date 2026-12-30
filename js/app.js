@@ -1,10 +1,10 @@
 /* ===== SETTINGS ===== */
 const PORTALS=[
-  {name:'User / Event Organizer',url:'',role:'Event Host / Organizer'},
-  {name:'Vendor / Service Provider',url:'',role:'Vendor / Service Provider'},
-  {name:'Field / Backend Verification Team',url:'',role:'General Enquiry'},
-  {name:'Government Department Officer',url:'',role:'Government / Institutional Partner'},
-  {name:'Master / Associate Admin',url:'',role:'General Enquiry'}
+  {name:'User / Event Organizer',url:'https://github.com/subhani12389/AI-markvent/tree/customer-portal',role:'Event Host / Organizer'},
+  {name:'Vendor / Service Provider',url:'./vendor-portal/',role:'Vendor / Service Provider'},
+  {name:'Field / Backend Verification Team',url:'./internal-portal/',role:'General Enquiry'},
+  {name:'Government Department Officer',url:'./internal-portal/',role:'Government / Institutional Partner'},
+  {name:'Master / Associate Admin',url:'./internal-portal/',role:'General Enquiry'}
 ];
 const ENQUIRY_EMAIL='info@aimarkvent.com';
 const ENQUIRY_ENDPOINT='';
@@ -94,7 +94,7 @@ document.addEventListener('click',e=>{
   if('est'in d){e.preventDefault();const was=location.hash;go('home');setTimeout(()=>$('#estimator').scrollIntoView(),was===''||was==='#home'?0:80)}
   else if('open'in d){e.preventDefault();$('#dlg').showModal()}
   else if('close'in d)$('#dlg').close();
-  else if('ws'in d){e.preventDefault();const p=PORTALS[d.ws];$('#dlg').close();if(p.url)location.href=p.url;else{setRole(p.role);$('#c-m').value='Please set up workspace access for: '+p.name;go('contact-us')}}
+  else if('ws'in d){e.preventDefault();const p=PORTALS[d.ws];$('#dlg').close();if(p.url){if(/^https?:/.test(p.url))window.open(p.url,'_blank','noopener');else location.href=p.url}else{setRole(p.role);$('#c-m').value='Please set up workspace access for: '+p.name;go('contact-us')}}
   else if(d.role)setRole(d.role);
 });
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
@@ -429,6 +429,9 @@ estimate();route();if($$('[data-page]').every(e=>e.hidden)){$('[data-page]').hid
     {t:'Police Intimation / Fire Safety NOC',k:'noc',i:'siren',fn:()=>go('government-approvals')},
     {t:'Venue, Catering, AV & Pyrotechnics',k:'service',i:'sparkles',fn:()=>go('services')},
     {t:'Access Workspaces (Login)',k:'action',i:'log-in',fn:()=>$('#dlg').showModal()},
+    {t:'Open Vendor Portal',k:'portal',i:'store',fn:()=>{location.href='./vendor-portal/'}},
+    {t:'Open Internal Management Portal',k:'portal',i:'landmark',fn:()=>{location.href='./internal-portal/'}},
+    {t:'Open Customer Portal (React Repo)',k:'portal',i:'calendar-check',fn:()=>window.open('https://github.com/subhani12389/AI-markvent/tree/customer-portal','_blank','noopener')},
     {t:'Open Voice Assistant',k:'ai',i:'mic',fn:()=>$('#va-open').click()},
     {t:'Switch Language (EN / తెలుగు)',k:'lang',i:'globe',fn:()=>setLang(lang==='en'?'te':'en')}
   ];

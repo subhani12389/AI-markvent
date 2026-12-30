@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiMarkVent | Vendor Portal</title>
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><img src="../assets/aimarkvent-logo.png" alt="AiMarkVent logo"><small>Vendor workspace</small></div>
+<div class="brand-ribbon" aria-label="AiMarkVent five-colour brand ribbon"><span></span><span></span><span></span><span></span><span></span></div>
+ <div><div class="nav-title">Vendor menu</div><nav class="nav" id="nav">
+ <button class="active" data-view="dashboard"><span class="ic">▦</span>Dashboard</button>
+ <button data-view="profile"><span class="ic">♙</span>Business Profile</button>
+ <button data-view="services"><span class="ic">▤</span>My Services</button>
+ <button data-view="enquiries"><span class="ic">✉</span>Enquiries & Quotations</button>
+ <button data-view="bookings"><span class="ic">▣</span>Bookings</button>
+ <button data-view="payments"><span class="ic">₹</span>Payments</button>
+ <button data-view="availability"><span class="ic">▦</span>Availability</button>
+ <button data-view="notifications"><span class="ic">♧</span>Notifications</button>
+ <button data-view="reviews"><span class="ic">☆</span>Reviews</button>
+ <button data-view="support"><span class="ic">?</span>Support</button>
+ <button data-view="settings"><span class="ic">⚙</span>Settings</button>
+ </nav></div>
+ <a class="side-back" href="../">← Back to Main Site</a>
+ <div class="side-foot">PILOT DEMO<br>Sample data is stored in this browser only.</div>
+</aside>
+<div class="main">
+ <header class="top">
+  <div class="top-context">
+    <span class="pilot-tag">⚖ NTR District Pilot</span>
+    <span class="phase-label">Phase 1 · Vendor Operations &amp; Services</span>
+  </div>
+  <div class="right top-actions">
+    <div class="gov-identity">
+      <img class="govmark" src="../assets/ap-government-logo.webp" alt="Andhra Pradesh government emblem">
+      <span>GOVERNMENT OF<br><strong>ANDHRA PRADESH</strong></span>
+    </div>
+    <span class="portal-mode">Vendor Portal</span>
+    <select id="languagePicker" class="language-picker" aria-label="Select language" onchange="setLanguage(this.value)">
+      <option value="en">🌐 English</option>
+      <option value="te">🌐 తెలుగు</option>
+    </select>
+    <button class="btn outline sm" onclick="go('notifications')" aria-label="Notifications" title="Notifications"><span aria-hidden="true">🔔</span> <span id="unreadCount">2</span></button>
+    <div class="avatar">AV</div>
+    <strong id="topBusiness">ABC Events</strong>
+  </div>
+</header>
+ <main class="content">
+ <section class="view active" id="dashboard">
+  <div class="heading"><div><h1 id="greeting">Good morning, ABC Events</h1><p>Here is your vendor activity overview.</p></div><button class="btn" onclick="go('services');openService()">＋ Add service</button></div>
+  <div class="notice"><b>Vendor verification: Approved.</b> Your services can be published and you can receive official enquiries.</div>
+  <div class="grid stats">
+   <div class="card"><div class="statlabel">Total Enquiries <span class="staticon">✉</span></div><div class="statnum" id="statEnquiries">3</div><div class="hint">Customer requests received</div></div>
+   <div class="card"><div class="statlabel">Quotations Sent <span class="staticon">₹</span></div><div class="statnum" id="statQuotes">1</div><div class="hint">Submitted to customers</div></div>
+   <div class="card"><div class="statlabel">Confirmed Bookings <span class="staticon">▣</span></div><div class="statnum" id="statBookings">2</div><div class="hint">Upcoming events</div></div>
+   <div class="card"><div class="statlabel">Pending Payments <span class="staticon">◷</span></div><div class="statnum" id="statPending">₹42,500</div><div class="hint">Outstanding demo balance</div></div>
+  </div>
+  <div class="grid cols">
+   <div class="panel"><div class="panelhead"><h2>Latest Enquiries</h2><button class="btn outline sm" onclick="go('enquiries')">View all</button></div><div class="tablewrap"><table><thead><tr><th>Customer / Event</th><th>Date</th><th>Requirement</th><th>Status</th></tr></thead><tbody id="dashEnquiries"></tbody></table></div></div>
+   <div class="panel"><div class="panelhead"><h2>Recent Activity</h2><span class="muted">Latest updates</span></div><div class="activity" id="activityList"></div></div>
+  </div>
+  <div class="panel"><div class="panelhead"><h2>Upcoming Bookings</h2><button class="btn outline sm" onclick="go('bookings')">Manage bookings</button></div><div class="tablewrap"><table><thead><tr><th>Event</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="dashBookings"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="profile"><div class="heading"><div><h1>Business Profile</h1><p>Keep your vendor details and documents up to date.</p></div><span class="pill green">Approved vendor</span></div>
+  <div class="panel"><div class="profilehead"><div class="bizavatar">A</div><div><h2 id="profileTitle">ABC Events</h2><span class="muted">Vendor account · NTR District pilot</span></div></div>
+  <form id="profileForm"><div class="formgrid">
+   <div class="field"><label>Business Name</label><input name="business" required value="ABC Events"></div><div class="field"><label>Owner Name</label><input name="owner" value="Arun Kumar"></div>
+   <div class="field"><label>Mobile Number</label><input name="phone" value="+91 98765 43210"></div><div class="field"><label>Email Address</label><input name="email" type="email" value="contact@abcevents.example"></div>
+   <div class="field"><label>Business Category</label><select name="category"><option>Event Management</option><option>Catering</option><option>Decoration</option><option>Photography</option><option>Sound & Lighting</option></select></div><div class="field"><label>Years of Experience</label><input name="experience" value="5 years"></div>
+   <div class="field full"><label>Business Address / Service Areas</label><input name="address" value="Vijayawada, NTR District, Andhra Pradesh"></div><div class="field full"><label>Business Description</label><textarea name="description">Event planning, stage production and event coordination services.</textarea></div>
+  </div><div class="formactions"><button class="btn" type="submit">Save Profile</button></div></form></div>
+  <div class="panel"><div class="panelhead"><h2>Documents</h2><button class="btn outline sm" onclick="toast('Demo upload: connect document storage to enable real uploads.')">＋ Upload document</button></div><div class="tablewrap"><table><thead><tr><th>Document</th><th>File</th><th>Status</th></tr></thead><tbody><tr><td>PAN Card</td><td>pan_card.pdf</td><td><span class="pill green">Verified</span></td></tr><tr><td>GST Certificate</td><td>gst_certificate.pdf</td><td><span class="pill green">Verified</span></td></tr><tr><td>Business Address Proof</td><td>address_proof.pdf</td><td><span class="pill green">Verified</span></td></tr><tr><td>Portfolio</td><td>event_portfolio.pdf</td><td><span class="pill">Uploaded</span></td></tr></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="services"><div class="heading"><div><h1>My Services</h1><p>Add, edit, publish or pause the services listed to customers.</p></div><button class="btn" onclick="openService()">＋ Add service</button></div>
+  <div class="panel"><div class="toolbar"><h2>Service Listings</h2><input class="search" placeholder="Search services..." oninput="renderServices(this.value)"></div><div class="tablewrap"><table><thead><tr><th>Service</th><th>Category</th><th>Estimated Price</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="serviceRows"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="enquiries"><div class="heading"><div><h1>Enquiries & Quotations</h1><p>Review event requirements and send quotations to customers.</p></div></div>
+  <div class="panel"><div class="toolbar"><h2>Customer Enquiries</h2><input class="search" placeholder="Search customer or service..." oninput="renderEnquiries(this.value)"></div><div class="tablewrap"><table><thead><tr><th>Customer / Event</th><th>Date & Location</th><th>Requirement</th><th>Quote</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiryRows"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="bookings"><div class="heading"><div><h1>Booking Management</h1><p>Track confirmed bookings and event completion.</p></div></div><div class="panel"><div class="toolbar"><h2>Bookings</h2><input class="search" placeholder="Search bookings..." oninput="renderBookings(this.value)"></div><div class="tablewrap"><table><thead><tr><th>Booking ID</th><th>Event / Customer</th><th>Event Date</th><th>Amount</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingRows"></tbody></table></div></div></section>
+
+ <section class="view" id="payments"><div class="heading"><div><h1>Payments</h1><p>Record payments and monitor outstanding balances.</p></div><button class="btn" onclick="openPayment()">＋ Record payment</button></div>
+  <div class="grid stats"><div class="card"><div class="statlabel">Total Booking Value</div><div class="statnum" id="payTotal">₹1,20,000</div></div><div class="card"><div class="statlabel">Received</div><div class="statnum" id="payReceived">₹77,500</div></div><div class="card"><div class="statlabel">Pending Balance</div><div class="statnum" id="payBalance">₹42,500</div></div><div class="card"><div class="statlabel">Transactions</div><div class="statnum" id="payCount">2</div></div></div>
+  <div class="panel"><div class="panelhead"><h2>Payment History</h2><span class="muted">Demo records</span></div><div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Booking</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="availability"><div class="heading"><div><h1>Availability Calendar</h1><p>Select a date to change its status. Booked dates are shown separately.</p></div><div class="actions"><button class="btn outline" onclick="changeMonth(-1)">← Previous</button><button class="btn outline" onclick="changeMonth(1)">Next →</button></div></div><div class="panel"><div class="panelhead"><h2 id="monthTitle"></h2><span class="muted">Click a date to cycle availability</span></div><div class="calendar" id="calendarGrid"></div><p class="hint">Green = Available · Amber = Booked · Red = Unavailable · White = Not set</p></div></section>
+
+ <section class="view" id="notifications"><div class="heading"><div><h1>Notifications</h1><p>Platform updates about enquiries, bookings and payments.</p></div><button class="btn outline" onclick="markAllRead()">Mark all as read</button></div><div class="panel"><div id="notificationRows"></div></div></section>
+
+ <section class="view" id="reviews"><div class="heading"><div><h1>Reviews & Ratings</h1><p>View customer feedback and manage responses.</p></div></div><div class="grid stats"><div class="card"><div class="statlabel">Overall Rating</div><div class="statnum">4.8 ★</div><div class="hint">Sample rating</div></div><div class="card"><div class="statlabel">Total Reviews</div><div class="statnum">16</div><div class="hint">Demo data</div></div></div><div class="panel"><h2>Customer Feedback</h2><div id="reviewRows"></div></div></section>
+
+ <section class="view" id="support"><div class="heading"><div><h1>Support & Complaints</h1><p>Raise a support ticket and follow its status.</p></div><button class="btn" onclick="openTicket()">＋ New ticket</button></div><div class="panel"><h2>My Support Tickets</h2><div class="tablewrap"><table><thead><tr><th>Ticket ID</th><th>Category</th><th>Description</th><th>Created</th><th>Status</th><th>Action</th></tr></thead><tbody id="ticketRows"></tbody></table></div></div></section>
+
+ <section class="view" id="settings"><div class="heading"><div><h1>Account Settings</h1><p>Manage notification preferences and account access.</p></div></div><div class="panel"><h2>Notification Preferences</h2><label class="checkline"><input type="checkbox" checked> In-app notifications</label><label class="checkline"><input type="checkbox" checked> Email notifications</label><label class="checkline"><input type="checkbox"> SMS alerts for important activities</label><button class="btn" onclick="toast('Preferences saved in this demo.')">Save preferences</button></div><div class="panel"><h2>Security & Privacy</h2><div class="actions" style="justify-content:flex-start"><button class="btn outline" onclick="toast('Password change requires a connected authentication service.')">Change password</button><button class="btn outline" onclick="toast('Terms & Conditions page is a demo placeholder.')">Terms & Conditions</button><button class="btn outline" onclick="toast('Privacy Policy page is a demo placeholder.')">Privacy Policy</button></div></div><div class="panel"><h2>Account</h2><button class="btn danger" onclick="if(confirm('Sign out of this local demo?'))toast('Demo sign-out selected.')">Logout</button></div></section>
+ </main></div></div>
+
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Details</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div><button id="chatbotToggle" class="chatbot-fab" type="button" onclick="toggleChatbot()" aria-label="Open AiMarkVent voice assistant" title="Open AiMarkVent Assistant">🎧</button>
+<section id="chatbotPanel" class="chatbot-panel" aria-label="AiMarkVent chatbot" hidden>
+<header class="chatbot-head"><div><strong id="chatbotTitle">AiMarkVent Assistant</strong><small id="chatbotSubtitle">Quick help for your vendor portal</small></div><button type="button" class="chatbot-close" onclick="toggleChatbot(false)" aria-label="Close chatbot">×</button></header>
+<div id="chatbotMessages" class="chatbot-messages" aria-live="polite"><div class="chatbot-msg bot" id="chatbotWelcome">Hello! How can I help you with your vendor portal today?</div></div>
+<form class="chatbot-compose" onsubmit="sendChatbotMessage(event)"><button type="button" id="chatbotMic" class="chatbot-mic" onclick="toggleVoiceInput()" aria-label="Start voice input" title="Speak your question">🎙️</button><input id="chatbotInput" type="text" placeholder="Type or speak your question..." autocomplete="off" aria-label="Type or speak your question"><button type="submit" id="chatbotSend">Send</button></form>
+</section>
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body></html>

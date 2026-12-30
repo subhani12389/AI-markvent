@@ -1,18 +1,37 @@
 # AiMarkVent — Applied Ideas Aligned
 
-Modular web application for **AiMarkVent**, an AI-enabled, single-window digital ecosystem for event management and regulatory compliance.
+Modular web platform for **AiMarkVent**, an AI-enabled, single-window digital ecosystem for event management, vendor operations, and regulatory compliance.
+
+## Connected Portals
+| Portal | Path / Branch | Description |
+| --- | --- | --- |
+| **Main Website** | [`./`](./) (`main_UI`) | Public bilingual (`EN`/`తెలుగు`) site, 2D animated explainer videos, interactive Budget & NOC Estimator, Sample NOC Dossier preview, Voice Assistant & `Ctrl+K` palette |
+| **Vendor Portal** | [`./vendor-portal/`](./vendor-portal/) (`main_UI`) | Bilingual vendor dashboard: enquiries, quotes, bookings, payments, services, availability calendar, reviews, support & in-portal assistant |
+| **Internal Management Portal** | [`./internal-portal/`](./internal-portal/) (`main_UI`) | Role-based internal operations & single-window approvals portal for Field/Backend teams, Government Officers, Associate & Master Admins |
+| **Customer Portal (React + Supabase)** | [`customer-portal` branch](https://github.com/subhani12389/AI-markvent/tree/customer-portal) | React/TypeScript/Tailwind/Supabase customer portal (requires separate frontend build/host such as Vercel) |
 
 ## Project Structure (`main_UI`)
 ```text
 AI-markvent/
-├── index.html          # Semantic markup & SVG icon sprite
+├── index.html                  # Main website markup & SVG icon sprite
 ├── css/
-│   └── styles.css      # Design system, responsive layout & animations
+│   └── styles.css              # Design system, responsive layout & animations
 ├── js/
-│   ├── translations.js # English / Telugu (TE) dictionary
-│   ├── app.js          # Routing, hero carousel, video sync, estimator, budget donut, roadmap, dossier modal & Ctrl+K palette
-│   ├── explainer.js    # 4-chapter 2D animated explainer video reel (1280×720 Canvas + .webm export)
-│   └── voice.js        # Bilingual EN/TE Voice Assistant
+│   ├── translations.js         # English / Telugu (TE) dictionary
+│   ├── app.js                  # Routing, portal links, videos, estimator, dossier & Ctrl+K palette
+│   ├── explainer.js            # 4-chapter 2D animated explainer video reel (Canvas + .webm export)
+│   └── voice.js                # Bilingual EN/TE Voice Assistant
+├── assets/
+│   ├── aimarkvent-logo.png     # Shared AiMarkVent logo
+│   └── ap-government-logo.webp # Shared Government of Andhra Pradesh emblem
+├── vendor-portal/
+│   ├── index.html
+│   ├── css/styles.css
+│   └── js/app.js
+├── internal-portal/
+│   ├── index.html
+│   ├── css/styles.css
+│   └── js/app.js
 └── README.md
 ```
 
@@ -22,4 +41,7 @@ Run a local server from the repo root:
 ```bash
 python -m http.server 8765
 ```
-Then visit `http://127.0.0.1:8765/`.
+Then visit:
+- Main site: `http://127.0.0.1:8765/`
+- Vendor Portal: `http://127.0.0.1:8765/vendor-portal/`
+- Internal Management Portal: `http://127.0.0.1:8765/internal-portal/`
