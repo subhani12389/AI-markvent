@@ -10,7 +10,13 @@ const seed={
  calendar:{'2027-01-18':'booked','2027-01-24':'booked','2027-01-05':'available','2027-01-06':'available'}
 };
 let data;
-try{data=JSON.parse(localStorage.getItem('aimarkvent_vendor_demo_v2'))||structuredClone(seed)}catch(e){data=JSON.parse(JSON.stringify(seed))}
+try{
+ const savedData=JSON.parse(localStorage.getItem('aimarkvent_vendor_demo_v2'));
+ const base=(typeof structuredClone==='function'?structuredClone(seed):JSON.parse(JSON.stringify(seed)));
+ data=savedData&&typeof savedData==='object'?Object.assign(base,savedData):base;
+}catch(e){data=JSON.parse(JSON.stringify(seed))}
+['services','enquiries','bookings','payments','notifications','reviews','tickets'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
+if(!data.calendar||typeof data.calendar!=='object')data.calendar={};
 let month=new Date(2027,0,1),activity=[];
 function save(){localStorage.setItem('aimarkvent_vendor_demo_v2',JSON.stringify(data));renderAll()}
 function toast(msg){let t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',2800)}
@@ -32,30 +38,37 @@ function renderDashboard(){
 function renderServices(q=''){let rows=data.services.filter(s=>(s.name+s.category).toLowerCase().includes(q.toLowerCase()));$('serviceRows').innerHTML=rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.category)}</td><td>${money(s.price)} <span class="muted">${esc(s.unit)}</span></td><td>${pill(s.available?'Available':'Unavailable')}</td><td><div class="actions"><button class="btn outline sm" onclick="editService(${s.id})">Edit</button><button class="btn outline sm" onclick="toggleService(${s.id})">${s.available?'Pause':'Publish'}</button><button class="btn danger sm" onclick="deleteService(${s.id})">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No services found.</td></tr>'}
 function openService(id=null){let s=data.services.find(x=>x.id===id);modal('Add / Edit Service',`<form id="serviceForm"><div class="formgrid"><div class="field full"><label>Service Name</label><input name="name" required value="${s?esc(s.name):''}" placeholder="e.g. Stage Decoration"></div><div class="field"><label>Category</label><select name="category">${['Catering','Decoration','Photography','Sound & Lighting','Event Management','Venue','Other'].map(c=>`<option ${s&&s.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Estimated Price (₹)</label><input name="price" type="number" min="0" required value="${s?s.price:''}"></div><div class="field"><label>Pricing Unit</label><select name="unit">${['per event','per person','per day','per hour','custom'].map(c=>`<option ${s&&s.unit===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Availability</label><select name="available"><option value="true" ${!s||s.available?'selected':''}>Available</option><option value="false" ${s&&!s.available?'selected':''}>Unavailable</option></select></div></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Save service</button></div></form>`);
  $('serviceForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),obj={id:s?s.id:Date.now(),name:f.get('name').trim(),category:f.get('category'),price:Number(f.get('price')),unit:f.get('unit'),available:f.get('available')==='true'};if(s)Object.assign(s,obj);else data.services.push(obj);addActivity(s?'Service updated':'Service added',obj.name);save();closeModal();toast('Service saved successfully.')}}
-function editService(id){openService(id)}function toggleService(id){let s=data.services.find(x=>x.id===id);s.available=!s.available;addActivity('Service availability changed',s.name);save();toast(s.available?'Service published':'Service paused')}
-function deleteService(id){let s=data.services.find(x=>x.id===id);if(confirm('Delete "'+s.name+'"?')){data.services=data.services.filter(x=>x.id!==id);save();toast('Service deleted.')}}
+function editService(id){openService(id)}function toggleService(id){let s=data.services.find(x=>x.id===id);if(!s)return;s.available=!s.available;addActivity('Service availability changed',s.name);save();toast(s.available?'Service published':'Service paused')}
+function deleteService(id){let s=data.services.find(x=>x.id===id);if(!s)return;if(confirm('Delete "'+s.name+'"?')){data.services=data.services.filter(x=>x.id!==id);save();toast('Service deleted.')}}
 function renderEnquiries(q=''){$('enquiryRows').innerHTML=data.enquiries.filter(e=>(e.customer+e.event+e.need+e.status).toLowerCase().includes(q.toLowerCase())).map(e=>`<tr><td><b>${esc(e.customer)}</b><br><span class="muted">${esc(e.event)}</span></td><td>${fmtDate(e.date)}<br><span class="muted">${esc(e.location)}</span></td><td>${esc(e.need)}</td><td>${e.quote?money(e.quote):'—'}</td><td>${pill(e.status)}</td><td><div class="actions">${e.status==='New'||e.status==='Quoted'?`<button class="btn sm" onclick="quoteEnquiry(${e.id})">${e.quote?'Edit quote':'Send quote'}</button>`:''}${e.status==='New'?`<button class="btn outline sm" onclick="declineEnquiry(${e.id})">Decline</button>`:''}${e.status==='Accepted'?'<span class="muted">Booking created</span>':''}</div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No enquiries found.</td></tr>'}
-function quoteEnquiry(id){let e=data.enquiries.find(x=>x.id===id);modal('Submit quotation',`<p class="muted">${esc(e.customer)} · ${esc(e.event)}<br>${esc(e.need)}</p><form id="quoteForm"><div class="field"><label>Estimated quotation amount (₹)</label><input name="amount" type="number" min="1" required value="${e.quote||''}"></div><div class="field" style="margin-top:12px"><label>Cost breakdown / notes</label><textarea name="notes" placeholder="Mention service charges and additional costs"></textarea></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Submit quotation</button></div></form>`);$('quoteForm').onsubmit=ev=>{ev.preventDefault();let amount=Number(new FormData(ev.target).get('amount'));e.quote=amount;e.status='Quoted';addActivity('Quotation submitted',e.customer+' · '+money(amount));save();closeModal();toast('Quotation submitted in this demo.')}}
-function declineEnquiry(id){let e=data.enquiries.find(x=>x.id===id);if(confirm('Decline this enquiry?')){e.status='Rejected';addActivity('Enquiry declined',e.customer);save()}}
+function quoteEnquiry(id){let e=data.enquiries.find(x=>x.id===id);if(!e)return;modal('Submit quotation',`<p class="muted">${esc(e.customer)} · ${esc(e.event)}<br>${esc(e.need)}</p><form id="quoteForm"><div class="field"><label>Estimated quotation amount (₹)</label><input name="amount" type="number" min="1" required value="${e.quote||''}"></div><div class="field" style="margin-top:12px"><label>Cost breakdown / notes</label><textarea name="notes" placeholder="Mention service charges and additional costs"></textarea></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Submit quotation</button></div></form>`);$('quoteForm').onsubmit=ev=>{ev.preventDefault();let amount=Number(new FormData(ev.target).get('amount'));e.quote=amount;e.status='Quoted';addActivity('Quotation submitted',e.customer+' · '+money(amount));save();closeModal();toast('Quotation submitted in this demo.')}}
+function declineEnquiry(id){let e=data.enquiries.find(x=>x.id===id);if(!e)return;if(confirm('Decline this enquiry?')){e.status='Rejected';addActivity('Enquiry declined',e.customer);save()}}
 function renderBookings(q=''){$('bookingRows').innerHTML=data.bookings.filter(b=>(b.id+b.event+b.customer+b.status).toLowerCase().includes(q.toLowerCase())).map(b=>`<tr><td>${b.id}</td><td><b>${esc(b.event)}</b><br><span class="muted">${esc(b.customer)}</span></td><td>${fmtDate(b.date)}</td><td>${money(b.amount)}</td><td>${money(b.paid)} received<br><span class="muted">${money(Math.max(0,b.amount-b.paid))} pending</span></td><td>${pill(b.status)}</td><td><div class="actions">${b.status==='Confirmed'?`<button class="btn success sm" onclick="completeBooking('${b.id}')">Complete</button><button class="btn danger sm" onclick="cancelBooking('${b.id}')">Cancel</button>`:'—'}</div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No bookings found.</td></tr>'}
-function completeBooking(id){let b=data.bookings.find(x=>x.id===id);if(confirm('Mark '+b.id+' as completed?')){b.status='Completed';addActivity('Booking completed',b.event);save();toast('Booking marked completed.')}}
-function cancelBooking(id){let b=data.bookings.find(x=>x.id===id);if(confirm('Cancel booking '+id+'?')){b.status='Cancelled';addActivity('Booking cancelled',b.event);save();toast('Booking cancelled.')}}
+function completeBooking(id){let b=data.bookings.find(x=>x.id===id);if(!b)return;if(confirm('Mark '+b.id+' as completed?')){b.status='Completed';addActivity('Booking completed',b.event);save();toast('Booking marked completed.')}}
+function cancelBooking(id){let b=data.bookings.find(x=>x.id===id);if(!b)return;if(confirm('Cancel booking '+id+'?')){b.status='Cancelled';addActivity('Booking cancelled',b.event);save();toast('Booking cancelled.')}}
 function renderPayments(){let total=data.bookings.reduce((s,b)=>s+b.amount,0),received=data.bookings.reduce((s,b)=>s+b.paid,0);$('payTotal').textContent=money(total);$('payReceived').textContent=money(received);$('payBalance').textContent=money(total-received);$('payCount').textContent=data.payments.length;$('paymentRows').innerHTML=data.payments.map(p=>`<tr><td>${p.id}</td><td>${p.booking}</td><td>${fmtDate(p.date)}</td><td>${esc(p.method)}</td><td>${money(p.amount)}</td><td>${pill('Paid')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No payments recorded.</td></tr>'}
-function openPayment(){let opts=data.bookings.filter(b=>b.status!=='Cancelled').map(b=>`<option value="${b.id}">${b.id} · ${esc(b.customer)} · Balance ${money(b.amount-b.paid)}</option>`).join('');if(!opts){toast('No active bookings to record payments against.');return}modal('Record a payment',`<form id="paymentForm"><div class="field"><label>Booking</label><select name="booking">${opts}</select></div><div class="formgrid" style="margin-top:12px"><div class="field"><label>Amount received (₹)</label><input name="amount" type="number" min="1" required></div><div class="field"><label>Payment method</label><select name="method"><option>UPI</option><option>Bank Transfer</option><option>Online Payment Gateway</option><option>Cash (recorded manually)</option></select></div></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Save payment</button></div></form>`);$('paymentForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),b=data.bookings.find(x=>x.id===f.get('booking')),amount=Number(f.get('amount'));if(amount<=0||amount>b.amount-b.paid){toast('Amount must be greater than zero and cannot exceed the pending balance.');return}b.paid+=amount;data.payments.unshift({id:'TXN-'+Math.floor(10000+Math.random()*89999),booking:b.id,date:new Date().toISOString().slice(0,10),method:f.get('method'),amount});addActivity('Payment recorded',money(amount)+' · '+b.id);save();closeModal();toast('Payment recorded successfully.')}}
+function openPayment(){let opts=data.bookings.filter(b=>b.status!=='Cancelled'&&b.amount-b.paid>0).map(b=>`<option value="${b.id}">${b.id} · ${esc(b.customer)} · Balance ${money(b.amount-b.paid)}</option>`).join('');if(!opts){toast('No active bookings with pending balance.');return}modal('Record a payment',`<form id="paymentForm"><div class="field"><label>Booking</label><select name="booking">${opts}</select></div><div class="formgrid" style="margin-top:12px"><div class="field"><label>Amount received (₹)</label><input name="amount" type="number" min="1" required></div><div class="field"><label>Payment method</label><select name="method"><option>UPI</option><option>Bank Transfer</option><option>Online Payment Gateway</option><option>Cash (recorded manually)</option></select></div></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Save payment</button></div></form>`);$('paymentForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),b=data.bookings.find(x=>x.id===f.get('booking')),amount=Number(f.get('amount'));if(!b||amount<=0||amount>b.amount-b.paid){toast('Amount must be greater than zero and cannot exceed the pending balance.');return}b.paid+=amount;data.payments.unshift({id:'TXN-'+Math.floor(10000+Math.random()*89999),booking:b.id,date:new Date().toISOString().slice(0,10),method:f.get('method'),amount});addActivity('Payment recorded',money(amount)+' · '+b.id);save();closeModal();toast('Payment recorded successfully.')}}
 function renderCalendar(){let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=month.toLocaleDateString('en-IN',{month:'long',year:'numeric'});let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dayhead">${x}</div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++){let key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),st=data.calendar[key]||'notset';h+=`<button class="day ${st}" onclick="cycleDay('${key}')">${d}<small>${st==='notset'?'Not set':st[0].toUpperCase()+st.slice(1)}</small></button>`}$('calendarGrid').innerHTML=h}
 function cycleDay(key){let b=data.bookings.find(x=>x.date===key&&x.status==='Confirmed');if(b){toast('This date has a confirmed booking and cannot be changed here.');return}let states=['notset','available','unavailable'];let cur=data.calendar[key]||'notset',next=states[(states.indexOf(cur)+1)%states.length];if(next==='notset')delete data.calendar[key];else data.calendar[key]=next;save();toast('Availability updated: '+next)}
 function changeMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);renderCalendar()}
 function renderNotifications(){$('unreadCount').textContent=data.notifications.filter(n=>!n.read).length;$('notificationRows').innerHTML=data.notifications.map(n=>`<div style="display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)"><div><b>${esc(n.title)}</b> ${n.read?'':'<span class="pill amber">New</span>'}<div class="muted">${esc(n.detail)}</div><small class="muted">${esc(n.time)}</small></div><button class="btn outline sm" onclick="toggleRead(${n.id})">${n.read?'Mark unread':'Mark read'}</button></div>`).join('')||'<div class="empty">No notifications.</div>'}
-function toggleRead(id){let n=data.notifications.find(x=>x.id===id);n.read=!n.read;save()}function markAllRead(){data.notifications.forEach(n=>n.read=true);save();toast('All notifications marked as read.')}
+function toggleRead(id){let n=data.notifications.find(x=>x.id===id);if(!n)return;n.read=!n.read;save()}function markAllRead(){data.notifications.forEach(n=>n.read=true);save();toast('All notifications marked as read.')}
 function renderReviews(){$('reviewRows').innerHTML=data.reviews.map(r=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(r.customer)} · ${esc(r.event)}</b><span style="color:#c28a25">${'★'.repeat(r.stars)}</span></div><p style="margin:7px 0">${esc(r.text)}</p>${r.reply?`<p class="muted"><b>Your response:</b> ${esc(r.reply)}</p>`:''}<div class="actions"><button class="btn outline sm" onclick="replyReview(${r.id})">${r.reply?'Edit response':'Reply'}</button><button class="btn danger sm" onclick="reportReview(${r.id})">Report review</button></div></div>`).join('')||'<div class="empty">No reviews yet.</div>'}
-function replyReview(id){let r=data.reviews.find(x=>x.id===id);modal('Respond to review',`<p class="muted">${esc(r.customer)}: ${esc(r.text)}</p><form id="replyForm"><div class="field"><label>Your response</label><textarea name="reply" required>${esc(r.reply)}</textarea></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Save response</button></div></form>`);$('replyForm').onsubmit=e=>{e.preventDefault();r.reply=new FormData(e.target).get('reply');save();closeModal();toast('Response saved.')}}
+function replyReview(id){let r=data.reviews.find(x=>x.id===id);if(!r)return;modal('Respond to review',`<p class="muted">${esc(r.customer)}: ${esc(r.text)}</p><form id="replyForm"><div class="field"><label>Your response</label><textarea name="reply" required>${esc(r.reply)}</textarea></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Save response</button></div></form>`);$('replyForm').onsubmit=e=>{e.preventDefault();r.reply=new FormData(e.target).get('reply');save();closeModal();toast('Response saved.')}}
 function reportReview(id){if(confirm('Send this review to the platform admin for review?'))toast('Review report submitted in this demo.')}
 function renderTickets(){$('ticketRows').innerHTML=data.tickets.map(t=>`<tr><td>${t.id}</td><td>${esc(t.category)}</td><td>${esc(t.desc)}</td><td>${fmtDate(t.date)}</td><td>${pill(t.status)}</td><td>${t.status!=='Resolved'?`<button class="btn success sm" onclick="resolveTicket('${t.id}')">Mark resolved</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No support tickets.</td></tr>'}
 function openTicket(){modal('Create support ticket',`<form id="ticketForm"><div class="field"><label>Complaint category</label><select name="category"><option>Booking issue</option><option>Payment issue</option><option>Profile / Documents</option><option>Technical issue</option><option>Other</option></select></div><div class="field" style="margin-top:12px"><label>Describe the issue</label><textarea name="desc" required placeholder="Explain the issue..."></textarea></div><div class="formactions"><button type="button" class="btn outline" onclick="closeModal()">Cancel</button><button class="btn">Submit ticket</button></div></form>`);$('ticketForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.tickets.unshift({id:'SUP-'+Math.floor(200+Math.random()*700),category:f.get('category'),desc:f.get('desc'),date:new Date().toISOString().slice(0,10),status:'Open'});addActivity('Support ticket created',f.get('category'));save();closeModal();toast('Support ticket created.')}}
-function resolveTicket(id){let t=data.tickets.find(x=>x.id===id);t.status='Resolved';save();toast('Ticket marked resolved.')}
+function resolveTicket(id){let t=data.tickets.find(x=>x.id===id);if(!t)return;t.status='Resolved';save();toast('Ticket marked resolved.')}
 function modal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('show')}function closeModal(){$('modalBack').classList.remove('show');$('modalBody').innerHTML=''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('profileForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),name=f.get('business');$('profileTitle').textContent=name;$('topBusiness').textContent=name;$('greeting').textContent='Good morning, '+name;addActivity('Business profile updated',name);toast('Business profile saved in this browser.')}
+function applySavedProfile(){
+ if(!data.profile)return;
+ const f=$('profileForm');
+ if(f){Object.entries(data.profile).forEach(([k,v])=>{if(f.elements[k]&&v!==undefined)f.elements[k].value=v})}
+ if(data.profile.business){$('profileTitle').textContent=data.profile.business;$('topBusiness').textContent=data.profile.business;$('greeting').textContent='Good morning, '+data.profile.business}
+}
+$('profileForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),obj={};f.forEach((v,k)=>obj[k]=String(v).trim());data.profile=obj;applySavedProfile();addActivity('Business profile updated',obj.business);save();toast('Business profile saved in this browser.')}
+applySavedProfile();
 function renderAll(){renderDashboard();renderServices();renderEnquiries();renderBookings();renderPayments();renderCalendar();renderNotifications();renderReviews();renderTickets()}
 renderAll();
 
@@ -236,65 +249,75 @@ const translateOptions = () => {
   document.querySelectorAll('option').forEach(option => {
     if(!option.dataset.enText) option.dataset.enText = option.textContent;
     const original = option.dataset.enText.trim();
-    if(telugu && teLabels[original]) option.textContent = teLabels[original];
-    else option.textContent = option.dataset.enText;
+    const nextText = telugu && teLabels[original] ? teLabels[original] : option.dataset.enText;
+    if(option.textContent !== nextText) option.textContent = nextText;
   });
 };
 
 function setLanguage(lang){
   const language = lang === 'te' ? 'te' : 'en';
-  document.documentElement.lang = language === 'te' ? 'te' : 'en';
-  document.body.dataset.language = language;
   document.documentElement.lang = language;
+  document.body.dataset.language = language;
   translateInterface();
   try { localStorage.setItem('aimarkvent-language', language); } catch(e) {}
 }
 
 /* Keep original text outside DOM nodes: Text nodes do not support dataset. */
 const aimarkventOriginalText = new WeakMap();
+let langObserver = null;
+let isTranslating = false;
 
 function translateInterface(){
-  const isTelugu = document.body.dataset.language === 'te';
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while(walker.nextNode()) nodes.push(walker.currentNode);
+  if(isTranslating) return;
+  isTranslating = true;
+  if(langObserver) langObserver.disconnect();
+  try {
+    const isTelugu = document.body.dataset.language === 'te';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
 
-  nodes.forEach(node => {
-    const parent = node.parentElement;
-    if(!parent || ['SCRIPT','STYLE'].includes(parent.tagName)) return;
-    if(parent.closest('#languagePicker')) return;
+    nodes.forEach(node => {
+      const parent = node.parentElement;
+      if(!parent || ['SCRIPT','STYLE'].includes(parent.tagName)) return;
+      if(parent.closest('#languagePicker')) return;
 
-    if(!aimarkventOriginalText.has(node)){
-      aimarkventOriginalText.set(node, node.nodeValue);
-    }
-    const original = aimarkventOriginalText.get(node);
-    const key = original.trim();
-    if(!key) return;
+      if(!aimarkventOriginalText.has(node)){
+        aimarkventOriginalText.set(node, node.nodeValue);
+      }
+      const original = aimarkventOriginalText.get(node);
+      const key = original.trim();
+      if(!key) return;
 
-    const translated = teLabels[key];
-    let nextText = original;
-    if(isTelugu && translated){
-      const leading = original.match(/^\s*/)?.[0] || '';
-      const trailing = original.match(/\s*$/)?.[0] || '';
-      nextText = leading + translated + trailing;
-    }
-    if(node.nodeValue !== nextText) node.nodeValue = nextText;
-  });
-
-  document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
-    ['placeholder','title','aria-label'].forEach(attr => {
-      if(!el.hasAttribute(attr)) return;
-      const keyName = 'aimarkventEn' + attr.replace(/(?:^|-)([a-z])/g, (_, c) => c.toUpperCase());
-      if(!el.dataset[keyName]) el.dataset[keyName] = el.getAttribute(attr);
-      const original = el.dataset[keyName];
-      el.setAttribute(attr, isTelugu && teLabels[original] ? teLabels[original] : original);
+      const translated = teLabels[key];
+      let nextText = original;
+      if(isTelugu && translated){
+        const leading = original.match(/^\s*/)?.[0] || '';
+        const trailing = original.match(/\s*$/)?.[0] || '';
+        nextText = leading + translated + trailing;
+      }
+      if(node.nodeValue !== nextText) node.nodeValue = nextText;
     });
-  });
 
-  translateOptions();
-  const picker = document.getElementById('languagePicker');
-  if(picker && picker.value !== (isTelugu ? 'te' : 'en')){
-    picker.value = isTelugu ? 'te' : 'en';
+    document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
+      ['placeholder','title','aria-label'].forEach(attr => {
+        if(!el.hasAttribute(attr)) return;
+        const keyName = 'aimarkventEn' + attr.replace(/(?:^|-)([a-z])/g, (_, c) => c.toUpperCase());
+        if(!el.dataset[keyName]) el.dataset[keyName] = el.getAttribute(attr);
+        const original = el.dataset[keyName];
+        const nextVal = isTelugu && teLabels[original] ? teLabels[original] : original;
+        if(el.getAttribute(attr) !== nextVal) el.setAttribute(attr, nextVal);
+      });
+    });
+
+    translateOptions();
+    const picker = document.getElementById('languagePicker');
+    if(picker && picker.value !== (isTelugu ? 'te' : 'en')){
+      picker.value = isTelugu ? 'te' : 'en';
+    }
+  } finally {
+    isTranslating = false;
+    if(langObserver) langObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
   }
 }
 
@@ -302,12 +325,11 @@ function translateInterface(){
   let saved = 'en';
   try { saved = localStorage.getItem('aimarkvent-language') || 'en'; } catch(e) {}
   const picker = document.getElementById('languagePicker');
-  if(picker) picker.value = saved;
+  if(picker) picker.value = saved === 'te' ? 'te' : 'en';
   document.body.dataset.language = saved === 'te' ? 'te' : 'en';
   document.documentElement.lang = saved === 'te' ? 'te' : 'en';
+  langObserver = new MutationObserver(()=>translateInterface());
   translateInterface();
-  const observer = new MutationObserver(()=>translateInterface());
-  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 
 

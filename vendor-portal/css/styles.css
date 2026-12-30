@@ -253,7 +253,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     background:linear-gradient(90deg,#2563EB,#16A34A,#F6C21C,#F28C0F,#DC2626);
   }
   .sidebar .brand,.sidebar .nav-title,.sidebar .side-foot,
-  .sidebar .brand-ribbon { display:none!important; }
+  .sidebar .brand-ribbon,.sidebar .side-portals { display:none!important; }
   .nav {
     display:flex!important; flex-flow:row nowrap!important;
     align-items:stretch; gap:4px!important;
