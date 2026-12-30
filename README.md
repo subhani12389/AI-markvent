@@ -8,7 +8,7 @@ Modular web platform for **AiMarkVent**, an AI-enabled, single-window digital ec
 | **Main Website** | [`./`](./) (`main_UI`) | Public bilingual (`EN`/`తెలుగు`) site, 2D animated explainer videos, interactive Budget & NOC Estimator, Sample NOC Dossier preview, Voice Assistant & `Ctrl+K` palette |
 | **Vendor Portal** | [`./vendor-portal/`](./vendor-portal/) (`main_UI`) | Bilingual vendor dashboard: enquiries, quotes, bookings, payments, services, availability calendar, reviews, support & in-portal assistant |
 | **Internal Management Portal** | [`./internal-portal/`](./internal-portal/) (`main_UI`) | Role-based internal operations & single-window approvals portal for Field/Backend teams, Government Officers, Associate & Master Admins |
-| **Customer Portal (React + Supabase)** | [`customer-portal` branch](https://github.com/subhani12389/AI-markvent/tree/customer-portal) | React/TypeScript/Tailwind/Supabase customer portal (requires separate frontend build/host such as Vercel) |
+| **Customer Portal (React + Supabase)** | [Live on Vercel](https://aimarkvent-customer-portal.vercel.app/) · [`customer-portal` branch](https://github.com/subhani12389/AI-markvent/tree/customer-portal) | React/TypeScript/Tailwind/Supabase customer booking & tracking portal |
 
 ## Project Structure (`main_UI`)
 ```text

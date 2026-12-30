@@ -1,6 +1,6 @@
 /* ===== SETTINGS ===== */
 const PORTALS=[
-  {name:'User / Event Organizer',url:'https://github.com/subhani12389/AI-markvent/tree/customer-portal',role:'Event Host / Organizer'},
+  {name:'User / Event Organizer',url:'https://aimarkvent-customer-portal.vercel.app/',role:'Event Host / Organizer'},
   {name:'Vendor / Service Provider',url:'./vendor-portal/',role:'Vendor / Service Provider'},
   {name:'Field / Backend Verification Team',url:'./internal-portal/',role:'General Enquiry'},
   {name:'Government Department Officer',url:'./internal-portal/',role:'Government / Institutional Partner'},
@@ -431,7 +431,7 @@ estimate();route();if($$('[data-page]').every(e=>e.hidden)){$('[data-page]').hid
     {t:'Access Workspaces (Login)',k:'action',i:'log-in',fn:()=>$('#dlg').showModal()},
     {t:'Open Vendor Portal',k:'portal',i:'store',fn:()=>{location.href='./vendor-portal/'}},
     {t:'Open Internal Management Portal',k:'portal',i:'landmark',fn:()=>{location.href='./internal-portal/'}},
-    {t:'Open Customer Portal (React Repo)',k:'portal',i:'calendar-check',fn:()=>window.open('https://github.com/subhani12389/AI-markvent/tree/customer-portal','_blank','noopener')},
+    {t:'Open Customer Portal (Live)',k:'portal',i:'calendar-check',fn:()=>window.open('https://aimarkvent-customer-portal.vercel.app/','_blank','noopener')},
     {t:'Open Voice Assistant',k:'ai',i:'mic',fn:()=>$('#va-open').click()},
     {t:'Switch Language (EN / తెలుగు)',k:'lang',i:'globe',fn:()=>setLang(lang==='en'?'te':'en')}
   ];
