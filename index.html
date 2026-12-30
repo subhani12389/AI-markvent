@@ -144,6 +144,7 @@
         <button data-lang="en" aria-pressed="true">EN</button>
         <button data-lang="te" aria-pressed="false" aria-label="Telugu">తెలుగు</button>
       </div>
+      <button type="button" class="btn sec top-portals" data-open><svg class="i" aria-hidden="true"><use href="#i-log-in"/></svg><span>Portals</span></button>
       <a class="btn pri" href="#home" data-est>Plan an Event</a>
     </div>
   </div>
@@ -223,11 +224,11 @@
               <a href="#vendors"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg></span><span>Verified Badge Issued</span></a>
             </div>
             <div class="tiles one" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-              <a href="#workspaces"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><span>User / Event Organizer</span></a>
-              <a href="#workspaces"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><span>Vendor / Service Provider</span></a>
-              <a href="#workspaces"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span>Field / Backend Verification Team</span></a>
-              <a href="#workspaces"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg></span><span>Government Department Officer</span></a>
-              <a href="#workspaces"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></span><span>Master / Associate Admin</span></a>
+              <a href="https://aimarkvent-customer-portal.vercel.app/" target="_blank" rel="noopener"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><span>User / Event Organizer (Live ↗)</span></a>
+              <a href="./vendor-portal/"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><span>Vendor / Service Provider</span></a>
+              <a href="./internal-portal/"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span>Field / Backend Verification Team</span></a>
+              <a href="./internal-portal/"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg></span><span>Government Department Officer</span></a>
+              <a href="./internal-portal/"><span class="icb"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></span><span>Master / Associate Admin</span></a>
             </div>
           </div>
         </div>
@@ -365,6 +366,39 @@
       <div><span class="ci" aria-hidden="true"><svg class="i"><use href="#i-hash"/></svg></span><span><dt>CIN</dt><dd class="code-id">U62099AP2025PTC121871</dd></span></div>
       <div><span class="ci" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span><span><dt>Domain Experience</dt><dd>Built on 25+ years of founder-level event execution depth</dd></span></div>
     </dl>
+  </section>
+
+  <!-- Connected Live Portals Hub -->
+  <section class="portals-hub" id="portals" aria-label="Connected Portals">
+    <div class="ph-grid">
+      <a class="ph-card ph-cust" href="https://aimarkvent-customer-portal.vercel.app/" target="_blank" rel="noopener">
+        <div class="ph-top">
+          <span class="ph-ic" aria-hidden="true"><svg class="i"><use href="#i-calendar-check"/></svg></span>
+          <span class="ph-live"><i></i>Live</span>
+        </div>
+        <h3>Customer Portal</h3>
+        <p>Event booking, budgets, quotations &amp; NOC status tracking.</p>
+        <span class="ph-go">Open Portal <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </a>
+      <a class="ph-card ph-vend" href="./vendor-portal/">
+        <div class="ph-top">
+          <span class="ph-ic" aria-hidden="true"><svg class="i"><use href="#i-store"/></svg></span>
+          <span class="ph-live"><i></i>Live</span>
+        </div>
+        <h3>Vendor Portal</h3>
+        <p>Enquiries, quotes, bookings, payments &amp; availability calendar.</p>
+        <span class="ph-go">Open Portal <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </a>
+      <a class="ph-card ph-int" href="./internal-portal/">
+        <div class="ph-top">
+          <span class="ph-ic" aria-hidden="true"><svg class="i"><use href="#i-landmark"/></svg></span>
+          <span class="ph-live"><i></i>Live · RBAC</span>
+        </div>
+        <h3>Internal Management Portal</h3>
+        <p>Field/backend audits, department officers &amp; admin governance.</p>
+        <span class="ph-go">Open Portal <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </a>
+    </div>
   </section>
 
   <!-- Industry Challenge Comparison — 2D Animated Explainer Videos + Table View -->
@@ -802,7 +836,7 @@
       <p>An AI-enabled, single-window digital ecosystem for event management and regulatory compliance.</p>
     </div>
     <div><h2>Useful Links</h2><ul><li><a href="#home">Home</a></li><li><a href="#about-us">About Us</a></li><li><a href="#resources">Resources &amp; FAQs</a></li><li><a href="#contact-us">Contact Us</a></li></ul></div>
-    <div><h2>Platform</h2><ul><li><a href="#workspaces">Platform &amp; Workspaces</a></li><li><a href="#services">Event Solutions</a></li><li><a href="#vendors">Vendor Ecosystem</a></li><li><a href="#government-approvals">Single-Window NOC</a></li></ul></div>
+    <div><h2>Platform</h2><ul><li><a href="https://aimarkvent-customer-portal.vercel.app/" target="_blank" rel="noopener">Customer Portal ↗</a></li><li><a href="./vendor-portal/">Vendor Portal</a></li><li><a href="./internal-portal/">Internal Management Portal</a></li><li><a href="#workspaces">All Workspaces</a></li></ul></div>
     <div><h2>Contact Us</h2><p>Ratan Tata Innovation Hub (RTIH), Mayuri Tech Park, Amaravati / Mangalagiri, Andhra Pradesh</p><a href="tel:+919393322449">+91 93933 22449</a><br><a href="mailto:info@aimarkvent.com">info@aimarkvent.com</a></div>
   </div>
   <div class="wrap"><div class="b"><span>© 2026 Ai MarkVent Pvt. Ltd. CIN U62099AP2025PTC121871</span><span>Privately owned and operated. Not a government website. NOCs are issued only by the respective authorities.</span></div></div>
@@ -818,11 +852,11 @@
   <div class="in">
     <div class="h"><p>Choose your workspace.</p><button data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <ul>
-      <li><a href="#contact-us" data-ws="0"><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg><span>User / Event Organizer</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-      <li><a href="#contact-us" data-ws="1"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span>Vendor / Service Provider</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-      <li><a href="#contact-us" data-ws="2"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Field / Backend Verification Team</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-      <li><a href="#contact-us" data-ws="3"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg><span>Government Department Officer</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-      <li><a href="#contact-us" data-ws="4"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg><span>Master / Associate Admin</span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="https://aimarkvent-customer-portal.vercel.app/" target="_blank" rel="noopener" data-ws="0"><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg><span><span>User / Event Organizer</span><small class="ws-tag">Customer Portal ↗</small></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="./vendor-portal/" data-ws="1"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg><span><span>Vendor / Service Provider</span><small class="ws-tag">Vendor Portal</small></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="./internal-portal/" data-ws="2"><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg><span><span>Field / Backend Verification Team</span><small class="ws-tag">Internal Portal</small></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="./internal-portal/" data-ws="3"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg><span><span>Government Department Officer</span><small class="ws-tag">Internal Portal</small></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="./internal-portal/" data-ws="4"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg><span><span>Master / Associate Admin</span><small class="ws-tag">Internal Portal</small></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
     </ul>
   </div>
 </dialog>
