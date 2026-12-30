@@ -14,7 +14,10 @@ try{data=JSON.parse(localStorage.getItem('aimarkvent_vendor_demo_v2'))||structur
 let month=new Date(2027,0,1),activity=[];
 function save(){localStorage.setItem('aimarkvent_vendor_demo_v2',JSON.stringify(data));renderAll()}
 function toast(msg){let t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',2800)}
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let b=document.querySelector('[data-view="'+id+'"]');if($('crumb'))$('crumb').textContent=b?b.textContent.trim():'Dashboard';renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){if(!document.getElementById(id))return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));let b=document.querySelector('[data-view="'+id+'"]');if($('crumb'))$('crumb').textContent=b?b.textContent.trim():'Dashboard';if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function applyVendorHash(){const h=(location.hash||'').replace(/^#/,'');if(h&&document.querySelector('.view#'+h))go(h)}
+window.addEventListener('hashchange',applyVendorHash);
+window.addEventListener('DOMContentLoaded',applyVendorHash);
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 function addActivity(title,detail){activity.unshift({title,detail});activity=activity.slice(0,6)}
 function pill(status){let c=['Approved','Paid','Confirmed','Accepted','Resolved','Available'].includes(status)?'green':['New','Pending','Quoted','Under Review','Booked'].includes(status)?'amber':['Rejected','Cancelled','Unavailable','Open'].includes(status)?'red':'';return '<span class="pill '+c+'">'+status+'</span>'}
@@ -281,7 +284,7 @@ function translateInterface(){
   document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
     ['placeholder','title','aria-label'].forEach(attr => {
       if(!el.hasAttribute(attr)) return;
-      const keyName = 'aimarkventEn' + attr.replace(/^[a-z]/, c => c.toUpperCase());
+      const keyName = 'aimarkventEn' + attr.replace(/(?:^|-)([a-z])/g, (_, c) => c.toUpperCase());
       if(!el.dataset[keyName]) el.dataset[keyName] = el.getAttribute(attr);
       const original = el.dataset[keyName];
       el.setAttribute(attr, isTelugu && teLabels[original] ? teLabels[original] : original);

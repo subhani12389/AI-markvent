@@ -1,10 +1,10 @@
 /* ===== SETTINGS ===== */
 const PORTALS=[
-  {name:'User / Event Organizer',url:'https://aimarkvent-customer-portal.vercel.app/',role:'Event Host / Organizer'},
-  {name:'Vendor / Service Provider',url:'./vendor-portal/',role:'Vendor / Service Provider'},
-  {name:'Field / Backend Verification Team',url:'./internal-portal/',role:'General Enquiry'},
-  {name:'Government Department Officer',url:'./internal-portal/',role:'Government / Institutional Partner'},
-  {name:'Master / Associate Admin',url:'./internal-portal/',role:'General Enquiry'}
+  {name:'User / Event Organizer',url:'https://aimarkvent-customer-portal.vercel.app/dashboard',role:'Event Host / Organizer'},
+  {name:'Vendor / Service Provider',url:'./vendor-portal/#dashboard',role:'Vendor / Service Provider'},
+  {name:'Field / Backend Verification Team',url:'./internal-portal/?role=field_team#field',role:'General Enquiry'},
+  {name:'Government Department Officer',url:'./internal-portal/?role=government_official#government',role:'Government / Institutional Partner'},
+  {name:'Master / Associate Admin',url:'./internal-portal/?role=master_admin#admin',role:'General Enquiry'}
 ];
 const ENQUIRY_EMAIL='info@aimarkvent.com';
 const ENQUIRY_ENDPOINT='';
@@ -426,12 +426,14 @@ estimate();route();if($$('[data-page]').every(e=>e.hidden)){$('[data-page]').hid
     {t:'About Us & Leadership',k:'page',i:'building-2',fn:()=>go('about-us')},
     {t:'Resources & FAQs',k:'page',i:'file-text',fn:()=>go('resources')},
     {t:'Contact Us / Enquiry',k:'page',i:'phone',fn:()=>go('contact-us')},
-    {t:'Police Intimation / Fire Safety NOC',k:'noc',i:'siren',fn:()=>go('government-approvals')},
-    {t:'Venue, Catering, AV & Pyrotechnics',k:'service',i:'sparkles',fn:()=>go('services')},
+    {t:'Police Intimation / Fire Safety NOC',k:'portal',i:'siren',fn:()=>window.open('https://aimarkvent-customer-portal.vercel.app/permissions','_blank','noopener')},
+    {t:'Venue, Catering, AV & Pyrotechnics',k:'portal',i:'sparkles',fn:()=>window.open('https://aimarkvent-customer-portal.vercel.app/book','_blank','noopener')},
     {t:'Access Workspaces (Login)',k:'action',i:'log-in',fn:()=>$('#dlg').showModal()},
-    {t:'Open Vendor Portal',k:'portal',i:'store',fn:()=>{location.href='./vendor-portal/'}},
-    {t:'Open Internal Management Portal',k:'portal',i:'landmark',fn:()=>{location.href='./internal-portal/'}},
-    {t:'Open Customer Portal (Live)',k:'portal',i:'calendar-check',fn:()=>window.open('https://aimarkvent-customer-portal.vercel.app/','_blank','noopener')},
+    {t:'Open Vendor Portal (My Services)',k:'portal',i:'store',fn:()=>{location.href='./vendor-portal/#services'}},
+    {t:'Open Internal Portal (Gov Officer)',k:'portal',i:'landmark',fn:()=>{location.href='./internal-portal/?role=government_official#government'}},
+    {t:'Open Internal Portal (Field Ops)',k:'portal',i:'map-pin',fn:()=>{location.href='./internal-portal/?role=field_team#field'}},
+    {t:'Open Internal Portal (Backend Audit)',k:'portal',i:'clipboard-check',fn:()=>{location.href='./internal-portal/?role=backend_team#vendors'}},
+    {t:'Open Customer Portal (Live)',k:'portal',i:'calendar-check',fn:()=>window.open('https://aimarkvent-customer-portal.vercel.app/dashboard','_blank','noopener')},
     {t:'Open Voice Assistant',k:'ai',i:'mic',fn:()=>$('#va-open').click()},
     {t:'Switch Language (EN / తెలుగు)',k:'lang',i:'globe',fn:()=>setLang(lang==='en'?'te':'en')}
   ];

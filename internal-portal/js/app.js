@@ -732,6 +732,10 @@ function renderLoginGateway() {
     </form>
   `;
 
+  const requestedRole = new URLSearchParams(window.location.search).get("role");
+  const roleSelect = document.getElementById("loginRoleSelect");
+  if (roleSelect && requestedRole && ROLE_POLICY[requestedRole]) roleSelect.value = requestedRole;
+
   document.getElementById("loginForm").addEventListener("submit", e => {
     e.preventDefault();
     const roleId = document.getElementById("loginRoleSelect").value;
@@ -768,7 +772,9 @@ function renderLoginGateway() {
     document.getElementById("loginOverlay").hidden = true;
     applyStaticI18n();
     renderNotifs();
-    go(policy.landing || "dashboard");
+    const targetHash = (window.location.hash || "").replace(/^#/, "");
+    const landing = targetHash && policy.modules.includes(targetHash) ? targetHash : (policy.landing || "dashboard");
+    go(landing);
     toast(`Welcome, ${displayName}`);
   });
 }
@@ -2410,10 +2416,18 @@ document.addEventListener("keydown", e => {
 /* Boot */
 applyStaticI18n();
 const bootUser = getCurrentUser();
+const requestedRoleBoot = new URLSearchParams(window.location.search).get("role");
+const initialHash = window.location.hash.replace(/^#/, "");
 if (bootUser) {
   renderNotifs();
-  const initialHash = window.location.hash.replace(/^#/, "");
-  go(initialHash || getPolicy(bootUser).landing || "dashboard");
+  const bootPolicy = getPolicy(bootUser);
+  if (initialHash && bootPolicy.modules.includes(initialHash)) {
+    go(initialHash);
+  } else if (requestedRoleBoot && ROLE_POLICY[requestedRoleBoot] && bootUser.roleId !== requestedRoleBoot) {
+    showLoginGateway();
+  } else {
+    go(initialHash || bootPolicy.landing || "dashboard");
+  }
 } else {
   renderNotifs();
   showLoginGateway();
