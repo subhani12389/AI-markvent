@@ -2400,10 +2400,9 @@ document.getElementById("signOutBtn").addEventListener("click", () => {
 });
 
 window.addEventListener("hashchange", () => {
-  const user = getCurrentUser();
-  if (!user) { showLoginGateway(); return; }
+  const user = getCurrentUser() || autoSignInRole();
   const h = window.location.hash.replace(/^#/, "");
-  if (h && h !== currentPage) go(h);
+  if (h && h !== currentPage && getPolicy(user).modules.includes(h)) go(h);
 });
 
 document.addEventListener("keydown", e => {
@@ -2413,22 +2412,49 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* Auto-enter workspace directly (no login gate on load) */
+function autoSignInRole(preferredRoleId) {
+  const reqRole = preferredRoleId || new URLSearchParams(window.location.search).get("role");
+  const roleId = reqRole && ROLE_POLICY[reqRole] ? reqRole : "master_admin";
+  const policy = ROLE_POLICY[roleId] || ROLE_POLICY.master_admin;
+  let acct = state.users.find(u => u.roleId === roleId && u.active);
+  if (!acct) {
+    acct = {
+      id: uid("usr"),
+      name: ROLE_LABELS[roleId],
+      roleId,
+      role: ROLE_LABELS[roleId],
+      group: policy.group,
+      region: "NTR District",
+      department: roleId === "field_team" ? "Field Operations" : "Operations",
+      team: ROLE_LABELS[roleId],
+      modules: policy.modules,
+      active: true
+    };
+    state.users.push(acct);
+  }
+  state.session = {
+    authenticated: true,
+    userId: acct.id,
+    displayName: acct.name,
+    loginGroup: acct.group,
+    roleId: acct.roleId,
+    loginAt: nowStamp()
+  };
+  state.selectedArea = "All";
+  saveState();
+  return acct;
+}
+
 /* Boot */
 applyStaticI18n();
-const bootUser = getCurrentUser();
 const requestedRoleBoot = new URLSearchParams(window.location.search).get("role");
 const initialHash = window.location.hash.replace(/^#/, "");
-if (bootUser) {
-  renderNotifs();
-  const bootPolicy = getPolicy(bootUser);
-  if (initialHash && bootPolicy.modules.includes(initialHash)) {
-    go(initialHash);
-  } else if (requestedRoleBoot && ROLE_POLICY[requestedRoleBoot] && bootUser.roleId !== requestedRoleBoot) {
-    showLoginGateway();
-  } else {
-    go(initialHash || bootPolicy.landing || "dashboard");
-  }
-} else {
-  renderNotifs();
-  showLoginGateway();
+let bootUser = getCurrentUser();
+if (!bootUser || (requestedRoleBoot && ROLE_POLICY[requestedRoleBoot] && bootUser.roleId !== requestedRoleBoot)) {
+  bootUser = autoSignInRole(requestedRoleBoot);
 }
+document.getElementById("loginOverlay").hidden = true;
+renderNotifs();
+const bootPolicy = getPolicy(bootUser);
+go(initialHash && bootPolicy.modules.includes(initialHash) ? initialHash : (bootPolicy.landing || "dashboard"));
