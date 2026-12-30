@@ -1,17 +1,23 @@
 # AiMarkVent — Applied Ideas Aligned
 
-Single-file web application for **AiMarkVent**, an AI-enabled, single-window digital ecosystem for event management and regulatory compliance.
+Modular web application for **AiMarkVent**, an AI-enabled, single-window digital ecosystem for event management and regulatory compliance.
 
-## What's Included (`main_UI`)
-- Synced multi-scene event background videos with subtle constellation overlay and video toggle
-- 4-chapter HD 2D animated explainer video reel (`1280×720` HTML5 Canvas) with `Save Clip` (`.webm`) export and `Read Table` toggle
-- Interactive Event Budget & NOC Estimator with live animated SVG budget allocation donut and execution roadmap
-- Sample NOC Dossier Preview modal (`Copy Dossier` & `Print Preview`)
-- Quick-Jump Command Palette (`Ctrl+K` / `⌘K`), bilingual `EN` / `తెలుగు` toggle, text sizing (`A− / A / A+`), and Voice Assistant
-- All 8 views (`home`, `about-us`, `services`, `vendors`, `government-approvals`, `workspaces`, `resources`, `contact-us`)
+## Project Structure (`main_UI`)
+```text
+AI-markvent/
+├── index.html          # Semantic markup & SVG icon sprite
+├── css/
+│   └── styles.css      # Design system, responsive layout & animations
+├── js/
+│   ├── translations.js # English / Telugu (TE) dictionary
+│   ├── app.js          # Routing, hero carousel, video sync, estimator, budget donut, roadmap, dossier modal & Ctrl+K palette
+│   ├── explainer.js    # 4-chapter 2D animated explainer video reel (1280×720 Canvas + .webm export)
+│   └── voice.js        # Bilingual EN/TE Voice Assistant
+└── README.md
+```
 
 ## Preview Locally
-Open `index.html` directly in a browser, or run a local server:
+Run a local server from the repo root:
 
 ```bash
 python -m http.server 8765
