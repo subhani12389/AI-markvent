@@ -232,12 +232,12 @@ const I18N = {
     portalSub: "Internal Management Portal",
     pilotPill: "NTR District Pilot",
     phaseNote: "Phase 1 · Role-Based Operations & Approvals",
-    demoText: "Demo RBAC mode — changes and access logs are saved locally in this browser. Connect a backend API & RLS database for production enforcement.",
+    demoText: "Demo mode: changes are saved locally in this browser so you can test every feature safely.",
     resetDemo: "Reset sample data",
     notifications: "Notifications",
     markAllRead: "Mark all read",
-    garlandTitle: "Event status garland",
-    garlandDesc: "Each marigold blooms as your event moves from enquiry to completion.",
+    garlandTitle: "Event progress",
+    garlandDesc: "Follow each milestone from initial request to event completion.",
     filterByArea: "Area filter",
     allAreas: "All Areas",
     permissionAlerts: "Permission alerts",
@@ -282,8 +282,8 @@ const I18N = {
     resetDemo: "డెమో డేటా రీసెట్",
     notifications: "నోటిఫికేషన్‌లు",
     markAllRead: "అన్నీ చదివినట్లు గుర్తించు",
-    garlandTitle: "ఈవెంట్ స్థితి పూలమాల",
-    garlandDesc: "మీ ఈవెంట్ దశలవారీగా ముందుకెళ్తున్న కొద్దీ ప్రతి బంతిపువ్వు వికసిస్తుంది.",
+    garlandTitle: "ఈవెంట్ పురోగతి",
+    garlandDesc: "మీ అభ్యర్థన నుండి ఈవెంట్ పూర్తయ్యే వరకు ప్రతి దశను ఇక్కడ చూడండి.",
     filterByArea: "ప్రాంతం ఫిల్టర్",
     allAreas: "అన్ని ప్రాంతాలు",
     permissionAlerts: "అనుమతి హెచ్చరికలు",
@@ -868,22 +868,25 @@ function buildGarlandCard(user) {
     <div class="garland-head">
       <div>
         <h2>${esc(t("garlandTitle"))}</h2>
-        <p>${esc(t("garlandDesc"))}${canStage ? " Click any stage to update progress." : " View-only stage tracker for your role."}</p>
+        <p>${esc(t("garlandDesc"))}${canStage ? " Click any stage to update progress." : " View-only progress tracker for your role."}</p>
       </div>
-      <span class="stage-counter"><i></i>${stageIdx + 1} of 4 stages</span>
+      <div class="prog-meta">
+        <div class="prog-track" aria-hidden="true"><div class="prog-fill" style="width:${Math.round(((stageIdx + 1) / 4) * 100)}%"></div></div>
+        <span class="prog-pct">${Math.round(((stageIdx + 1) / 4) * 100)}%</span>
+        <span class="stage-counter"><i></i>Stage ${stageIdx + 1} of 4</span>
+      </div>
     </div>
-    <svg class="garland-svg" viewBox="0 0 900 94" role="img" aria-label="Event progress garland at stage ${stageIdx + 1} of 4">
-      <path d="M36 22 Q450 88 864 22" stroke="var(--garland-cord-inactive)" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
-      <path d="${solidSeg}" stroke="#1F6B45" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-      <path d="M36 22 C18 32 16 54 26 62 C36 52 40 34 36 22Z" fill="#1F6B45"/>
-      <circle cx="36" cy="22" r="5" fill="#B3261E"/>
-      <path d="M864 22 C882 32 884 54 874 62 C864 52 860 34 864 22Z" fill="#1F6B45"/>
-      <circle cx="864" cy="22" r="5" fill="#B3261E"/>
-      <path d="M260 56 C254 68 256 76 260 80 C264 76 266 68 260 56Z" fill="${stageIdx >= 1 ? "#1F6B45" : "#D9CEBC"}"/>
-      <path d="M450 66 C444 78 446 86 450 90 C454 86 456 78 450 66Z" fill="${stageIdx >= 2 ? "#1F6B45" : "#D9CEBC"}"/>
-      <path d="M640 56 C634 68 636 76 640 80 C644 76 646 68 640 56Z" fill="${stageIdx >= 3 ? "#1F6B45" : "#D9CEBC"}"/>
-      ${pts.map((p, i) => marigoldFlowerSVG(p.x, p.y, i < stageIdx ? "done" : i === stageIdx ? "current" : "upcoming")).join("")}
-    </svg>
+    <div class="milestone-rail" role="img" aria-label="Event progress at stage ${stageIdx + 1} of 4">
+      <div class="milestone-line" aria-hidden="true"></div>
+      <div class="milestone-line-fill" style="width:${Math.round((stageIdx / 3) * 75)}%" aria-hidden="true"></div>
+      <div class="milestone-nodes">
+        ${stageNames.map((label, i) => {
+          const cls = i < stageIdx ? "done" : i === stageIdx ? "current" : "upcoming";
+          const ico = i < stageIdx ? "✓" : `0${i + 1}`;
+          return `<div class="m-node ${cls}" aria-label="${esc(label)}"><span>${ico}</span></div>`;
+        }).join("")}
+      </div>
+    </div>
     <div class="stage-grid">
       ${stageNames.map((label, i) => {
         const cls = i < stageIdx ? "done" : i === stageIdx ? "current" : "upcoming";

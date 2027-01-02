@@ -1816,3 +1816,16 @@ textarea.filter{min-height:76px;resize:vertical}
 .geo-div{display:flex;align-items:center;gap:8px;padding:6px 16px 10px}
 .geo-div span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent)}
 .geo-div .dia{width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:#F28C0F;box-shadow:0 0 0 3px rgba(246,194,28,.3)}
+
+/* Architectural Event Progress Milestone Rail (replaces floral garland) */
+.prog-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prog-track{width:96px;height:6px;border-radius:999px;background:#E6DCCB;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#142B59 0%,#1F6B45 55%,#F28C0F 100%);transition:width .35s ease}
+.prog-pct{font-size:12px;font-weight:700;color:#142B59;font-variant-numeric:tabular-nums}
+.milestone-rail{position:relative;margin:20px 0 14px;padding:4px 0}
+.milestone-line{position:absolute;top:22px;left:12.5%;right:12.5%;height:3px;border-radius:999px;background:#E6DCCB}
+.milestone-line-fill{position:absolute;top:22px;left:12.5%;height:3px;border-radius:999px;background:linear-gradient(90deg,#1F6B45 0%,#142B59 65%,#F28C0F 100%);transition:width .35s ease}
+.milestone-nodes{position:relative;display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
+.m-node{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:12px;border:2px solid #CFC0A8;background:#fff;color:#6E5947;transition:all .2s ease}
+.m-node.done{background:#1F6B45;border-color:#1F6B45;color:#fff;font-size:16px}
+.m-node.current{background:#142B59;border-color:#F28C0F;color:#F6C21C;box-shadow:0 0 0 5px rgba(242,140,15,.22)}
