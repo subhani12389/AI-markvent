@@ -2,13 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AiMarkVent | Vendor Portal</title>
+<title>AI MARKVENT | Vendor Portal</title>
 <link rel="stylesheet" href="css/styles.css"></head>
 <body>
 <div class="layout">
 <aside class="sidebar">
- <div class="brand"><img src="../assets/aimarkvent-logo.png" alt="AiMarkVent logo"><small>Vendor workspace</small></div>
-<div class="brand-ribbon" aria-label="AiMarkVent five-colour brand ribbon"><span></span><span></span><span></span><span></span><span></span></div>
+ <div class="brand amv-brand-lockup">
+  <span class="amv-mark-tile"><img src="../assets/aimarkvent-mark.png" alt="AI MARKVENT logo"></span>
+  <span class="amv-wordmark"><strong>A<span>I</span> MARK<span>VENT</span></strong><small>applied ideas aligned</small></span>
+ </div>
+<div class="brand-ribbon" aria-label="AI MARKVENT five-colour brand ribbon"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="geo-div" aria-hidden="true"><span></span><b class="dia"></b><span></span></div>
  <div><div class="nav-title">Vendor menu</div><nav class="nav" id="nav">
  <button class="active" data-view="dashboard"><span class="ic">▦</span>Dashboard</button>
  <button data-view="profile"><span class="ic">♙</span>Business Profile</button>
@@ -107,7 +111,7 @@
 
 <div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Details</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div><button id="chatbotToggle" class="chatbot-fab" type="button" onclick="toggleChatbot()" aria-label="Open AiMarkVent voice assistant" title="Open AiMarkVent Assistant">🎧</button>
 <section id="chatbotPanel" class="chatbot-panel" aria-label="AiMarkVent chatbot" hidden>
-<header class="chatbot-head"><div><strong id="chatbotTitle">AiMarkVent Assistant</strong><small id="chatbotSubtitle">Quick help for your vendor portal</small></div><button type="button" class="chatbot-close" onclick="toggleChatbot(false)" aria-label="Close chatbot">×</button></header>
+<header class="chatbot-head"><div><strong id="chatbotTitle">AI MARKVENT Assistant</strong><small id="chatbotSubtitle">Quick help for your vendor portal</small></div><button type="button" class="chatbot-close" onclick="toggleChatbot(false)" aria-label="Close chatbot">×</button></header>
 <div id="chatbotMessages" class="chatbot-messages" aria-live="polite"><div class="chatbot-msg bot" id="chatbotWelcome">Hello! How can I help you with your vendor portal today?</div></div>
 <form class="chatbot-compose" onsubmit="sendChatbotMessage(event)"><button type="button" id="chatbotMic" class="chatbot-mic" onclick="toggleVoiceInput()" aria-label="Start voice input" title="Speak your question">🎙️</button><input id="chatbotInput" type="text" placeholder="Type or speak your question..." autocomplete="off" aria-label="Type or speak your question"><button type="submit" id="chatbotSend">Send</button></form>
 </section>

@@ -387,3 +387,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .side-back{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;transition:background .15s,border-color .15s}
 .side-back:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
 
+
+/* Unified AI MARKVENT horizontal logo lockup & geometric divider */
+.amv-brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;gap:11px!important;text-align:left!important;padding:14px 12px 10px!important}
+.amv-mark-tile{flex:none;width:42px;height:42px;border-radius:11px;background:#fff;padding:5px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.amv-mark-tile img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;filter:none!important}
+.amv-wordmark{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.amv-wordmark strong{font-size:15.5px;font-weight:800;letter-spacing:.03em;color:#fff;white-space:nowrap}
+.amv-wordmark strong span{color:#F28C0F}
+.amv-wordmark small{font-size:9.5px!important;letter-spacing:.04em!important;color:rgba(255,255,255,.72)!important;margin-top:3px}
+.geo-div{display:flex;align-items:center;gap:8px;padding:0 12px 10px}
+.geo-div span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent)}
+.geo-div .dia{width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:#F28C0F;box-shadow:0 0 0 3px rgba(246,194,28,.3)}

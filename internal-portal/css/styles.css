@@ -1809,3 +1809,10 @@ textarea.filter{min-height:76px;resize:vertical}
 .login-back-main{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#1D4ED8;text-decoration:none}
 .login-back-main:hover{text-decoration:underline}
 
+
+/* Unified AI MARKVENT emblem tile & geometric divider */
+.brand-badge.amv-badge{background:#fff!important;padding:5px!important;border-radius:11px!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;flex:none!important}
+.brand-badge.amv-badge img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+.geo-div{display:flex;align-items:center;gap:8px;padding:6px 16px 10px}
+.geo-div span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent)}
+.geo-div .dia{width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:#F28C0F;box-shadow:0 0 0 3px rgba(246,194,28,.3)}
